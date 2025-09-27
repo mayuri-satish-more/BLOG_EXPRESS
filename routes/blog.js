@@ -20,27 +20,38 @@ router.get('/blog', (req, res) => {
 
 //   const myBlog = blog.filter((e) => e.slug === req.params.slug);
 //   console.log("Filtered blog:", myBlog);
+//   console.log(myBlog)
+//   res.render('blogHome', {
+//   title: myBlog[0].title,
+//   content: myBlog[0].content
 
-//   if (myBlog.length === 0) {
-//     return res.status(404).send("Blog not found");
-//   }
-
-//   res.sendFile(path.join(__dirname, ('../templates/blogPage.html')));
-//   res.json(myBlog);
+// })
 // });
 
-router.get('/blogpost/:slug', (req, res) => {
-  const myBlog = blog.find((e) => e.slug === req.params.slug);
 
-  if (!myBlog) {
-    return res.status(404).send("Blog not found");
+router.get('/blogpost/:slug', (req, res) => {
+  const slug = req.params.slug;
+  console.log("Slug received:", slug);
+
+  const myBlog = blog.filter((e) => e.slug === slug);
+
+  if (myBlog.length === 0) {
+    console.log(`Blog post with slug '${slug}' not found.`);
+    return res.status(404).send("Blog post not found");
   }
 
-  res.render('blogPage', {
-    title: myBlog.title,
-    content: myBlog.content
+  // Blog found, print details in terminal
+  console.log(`Blog opened:`);
+  console.log(`Title: ${myBlog[0].title}`);
+  console.log(`Content: ${myBlog[0].content}`);
+
+  res.render('blogHome', {
+    title: myBlog[0].title,
+    content: myBlog[0].content
   });
 });
+
+
 
 module.exports = router;
 

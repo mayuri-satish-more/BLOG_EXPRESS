@@ -1,8 +1,19 @@
-{{#each Blog}}
-    {{this.title}}
-  {{/each}}
-    
 
 
+
+{{!-- Agar blog array exist karta hai toh list dikhao --}}
+{{#if blog}}
+  <h1>All Blogs</h1>
+  <ul>
+    {{#each blog}}
+      <li><a href="/blogpost/{{slug}}">{{title}}</a></li>
+    {{/each}}
+  </ul>
+{{else}}
+  {{!-- Nahi toh single blog ka content dikhao --}}
+  <h1>{{title}}</h1>
+  <p>{{content}}</p>
+  <a href="/blog">Back to all blogs</a>
+{{/if}}
 
     
